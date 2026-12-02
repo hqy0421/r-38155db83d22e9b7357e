@@ -1,0 +1,251 @@
+[
+  {
+    "method": "PUT",
+    "path": "/catalog/aliases",
+    "body": {
+      "code": "dock-w",
+      "stop": "west",
+      "from": "2025-01-01T00:00:00+08:00"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/catalog/aliases",
+    "body": {
+      "code": "dock-c",
+      "stop": "central",
+      "from": "2025-01-01T00:00:00+08:00"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/catalog/aliases",
+    "body": {
+      "code": "dock-n",
+      "stop": "north",
+      "from": "2025-01-01T00:00:00+08:00"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/catalog/aliases",
+    "body": {
+      "code": "dock-e",
+      "stop": "east",
+      "from": "2025-01-01T00:00:00+08:00"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/catalog/runs",
+    "body": {
+      "id": "L-LOOP",
+      "route": "L1",
+      "carrier": "loopco",
+      "vehicle": "L1-1",
+      "start": "2026-03-01T05:00:00+08:00",
+      "end": "2026-03-01T06:00:00+08:00",
+      "stops": [
+        "west",
+        "central",
+        "north",
+        "central",
+        "east"
+      ]
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/catalog/runs",
+    "body": {
+      "id": "F-XFER",
+      "route": "F2",
+      "carrier": "xferco",
+      "vehicle": "F2-1",
+      "start": "2026-03-01T05:20:00+08:00",
+      "end": "2026-03-01T06:30:00+08:00",
+      "stops": [
+        "north",
+        "central",
+        "park",
+        "central"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "happy-board",
+      "card": "loop-happy",
+      "run_id": "L-LOOP",
+      "vehicle": "L1-1",
+      "reader": "L1-front",
+      "code": "dock-c",
+      "at": "2026-03-01T05:10:00+08:00",
+      "kind": "board",
+      "paid_cents": 100,
+      "stop_order": 2
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "happy-alight",
+      "card": "loop-happy",
+      "run_id": "L-LOOP",
+      "vehicle": "L1-1",
+      "reader": "L1-rear",
+      "code": "dock-c",
+      "at": "2026-03-01T05:40:00+08:00",
+      "kind": "alight",
+      "paid_cents": 0,
+      "stop_order": 4
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/journeys/loop-happy"
+  },
+  {
+    "method": "GET",
+    "path": "/cycles/2026-03/preview"
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "bad-order",
+      "card": "loop-bad",
+      "run_id": "L-LOOP",
+      "vehicle": "L1-1",
+      "reader": "L1-front",
+      "code": "dock-c",
+      "at": "2026-03-01T05:12:00+08:00",
+      "kind": "board",
+      "paid_cents": 50,
+      "stop_order": 3
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/taps/bad-order"
+  },
+  {
+    "method": "GET",
+    "path": "/journeys/loop-bad"
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "a1-board",
+      "card": "loop-ambig",
+      "run_id": "L-LOOP",
+      "vehicle": "L1-1",
+      "reader": "L1-front",
+      "code": "dock-w",
+      "at": "2026-03-01T05:05:00+08:00",
+      "kind": "board",
+      "paid_cents": 200
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "a1-alight",
+      "card": "loop-ambig",
+      "run_id": "L-LOOP",
+      "vehicle": "L1-1",
+      "reader": "L1-rear",
+      "code": "dock-n",
+      "at": "2026-03-01T05:22:00+08:00",
+      "kind": "alight",
+      "paid_cents": 0
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "a2-board",
+      "card": "loop-ambig",
+      "run_id": "F-XFER",
+      "vehicle": "F2-1",
+      "reader": "F2-front",
+      "code": "dock-n",
+      "at": "2026-03-01T05:26:00+08:00",
+      "kind": "board",
+      "paid_cents": 0
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "a2-alight",
+      "card": "loop-ambig",
+      "run_id": "F-XFER",
+      "vehicle": "F2-1",
+      "reader": "F2-rear",
+      "code": "dock-c",
+      "at": "2026-03-01T05:35:00+08:00",
+      "kind": "alight",
+      "paid_cents": 0
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/journeys/loop-ambig"
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "alias-seq",
+      "card": "loop-alias",
+      "run_id": "L-LOOP",
+      "vehicle": "L1-1",
+      "reader": "L1-front",
+      "code": "dock-c",
+      "at": "2026-03-01T05:45:00+08:00",
+      "kind": "board",
+      "paid_cents": 1,
+      "stop_seq": 2
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/taps",
+    "body": {
+      "id": "alias-idx",
+      "card": "loop-alias",
+      "run_id": "L-LOOP",
+      "vehicle": "L1-1",
+      "reader": "L1-front",
+      "code": "dock-c",
+      "at": "2026-03-01T05:46:00+08:00",
+      "kind": "board",
+      "paid_cents": 1,
+      "stop_index": 3
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cycles/2026-03/preview"
+  },
+  {
+    "method": "POST",
+    "path": "/cycles/2026-03/close"
+  },
+  {
+    "method": "GET",
+    "path": "/cycles/2026-03"
+  },
+  {
+    "method": "GET",
+    "path": "/cycles/2026-03/reconciliation"
+  }
+]

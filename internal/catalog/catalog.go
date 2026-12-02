@@ -3,7 +3,6 @@ package catalog
 
 import (
 	"errors"
-	"fmt"
 	"slices"
 	"sort"
 	"time"
@@ -44,6 +43,30 @@ func (r Run) Position(stop string) int {
 	return slices.Index(r.Stops, stop)
 }
 
+// Positions returns every 0-based index at which stop occurs in the run, in
+// the order the train actually stops there. Loop routes revisit the same
+// physical station, so the same station identity can appear several times;
+// each index is one distinguishable stop occurrence and the index gap is the
+// segment distance counted by actual stop order.
+func (r Run) Positions(stop string) []int {
+	positions := make([]int, 0)
+	for i, candidate := range r.Stops {
+		if candidate == stop {
+			positions = append(positions, i)
+		}
+	}
+	return positions
+}
+
+// StopAtOrder resolves a voucher's 1-based stop order (the ordinal of the
+// actual stop within the run) to its station identity.
+func (r Run) StopAtOrder(order int) (string, bool) {
+	if order < 1 || order > len(r.Stops) {
+		return "", false
+	}
+	return r.Stops[order-1], true
+}
+
 func (c *Catalog) PutAlias(a Alias) error {
 	if a.Code == "" || a.Stop == "" || a.From.IsZero() {
 		return errors.New("code, stop and effective time are required")
@@ -74,12 +97,13 @@ func (c *Catalog) PutRun(r Run) error {
 		r.Start.IsZero() || !r.End.After(r.Start) || len(r.Stops) < 2 || len(r.Stops) > 500 {
 		return errors.New("run requires identity, route, carrier, vehicle, increasing times and 2–500 stops")
 	}
-	seen := make(map[string]bool, len(r.Stops))
+	// Loop lines intentionally repeat a physical station: every entry is one
+	// actual stop occurrence and duplicates are allowed. Empty entries are the
+	// only invalid stop values.
 	for _, stop := range r.Stops {
-		if stop == "" || seen[stop] {
-			return fmt.Errorf("invalid or repeated stop %q", stop)
+		if stop == "" {
+			return errors.New("run stops must not be empty")
 		}
-		seen[stop] = true
 	}
 	r.Start, r.End = r.Start.UTC(), r.End.UTC()
 	r.Stops = slices.Clone(r.Stops)
